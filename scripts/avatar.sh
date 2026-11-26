@@ -30,8 +30,8 @@ EXTRA=()
 
 cd "$SAIDA"
 INICIO=$(date +%s)
-# GB10 = memória unificada: o que o CUDA aloca não entra no MemoryMax do cgroup.
-# Trava real: mata a geração se o sistema ficar com menos de LONGCAT_LIVRE_MIN_MB livres.
+# GB10 = memória unificada: o que o CUDA aloca nêo entra no MemoryMax do cgroup.
+# Trava real: mata a geraçêo se o sistema ficar com menos de LONGCAT_LIVRE_MIN_MB livres.
 LIVRE_MIN="${LONGCAT_LIVRE_MIN_MB:-10240}"
 (
   while sleep 3; do

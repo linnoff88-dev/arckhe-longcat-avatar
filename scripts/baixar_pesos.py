@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baixa só o que o Avatar 1.5 (int8 + distill) usa: ~43 GB em vez de ~158 GB.
 
-Do LongCat-Video base: tokenizer, text_encoder, vae, scheduler (o DiT de 54 GB não é usado).
+Do LongCat-Video base: tokenizer, text_encoder, vae, scheduler (o DiT de 54 GB nêo é usado).
 Do Avatar-1.5: base_model_int8, lora, whisper-large-v3 (só model.safetensors), vocal_separator.
 Retoma se for interrompido.
 """

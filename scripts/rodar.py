@@ -5,9 +5,9 @@ Uso: python scripts/rodar.py <script-do-upstream.py> [args do script...]  (chama
 
 Remendo 1 — load_quantized_dit: o original monta o DiT inteiro em fp32 (nn.Linear cheios, ~50 GB)
 só para trocar os Linear por QuantizedLinear logo depois, e carrega os pesos na CPU antes de
-mandar para a GPU. Aqui o esqueleto nasce no device "meta" (0 bytes) e os pesos int8 vão direto
-para a GPU com load_state_dict(assign=True). Todos os buffers do modelo são persistentes e o
-load é strict, então nada fica em "meta".
+mandar para a GPU. Aqui o esqueleto nasce no device "meta" (0 bytes) e os pesos int8 vêo direto
+para a GPU com load_state_dict(assign=True). Todos os buffers do modelo sêo persistentes e o
+load é strict, entêo nada fica em "meta".
 """
 import json
 import os

@@ -1,6 +1,6 @@
 """Substituto do flash-attn 2 via SDPA do PyTorch.
 
-O flash-attn 2.7.4 não tem pacote para ARM + Blackwell (GB10). O LongCat usa
+O flash-attn 2.7.4 nêo tem pacote para ARM + Blackwell (GB10). O LongCat usa
 flash_attn_func (layout [B, S, H, D]) e flash_attn_varlen_func (layout [total, H, D]
 com cu_seqlens), sempre sem dropout no inference.
 """
