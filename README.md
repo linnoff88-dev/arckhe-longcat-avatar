@@ -6,7 +6,7 @@
 </div>
 
 
-Avatar falante local do INEMA: **foto + êÂ¡udio ê¢â â vêÂ­deo com boca sincronizada**, rodando no nosso servidor (NVIDIA GB10, ARM) com o [LongCat-Video-Avatar 1.5](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5) (Meituan, MIT).
+Avatar falante local do ARCKHÉ: **foto + êÂ¡udio ê¢â â vêÂ­deo com boca sincronizada**, rodando no nosso servidor (NVIDIA GB10, ARM) com o [LongCat-Video-Avatar 1.5](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5) (Meituan, MIT).
 
 Alternativa local ao estêÂºdio HeyGen: sem crêÂ©dito, sem API, sem fila.
 
@@ -14,7 +14,7 @@ Alternativa local ao estêÂºdio HeyGen: sem crêÂ©dito, sem API, sem fil
 
 ## O que este repo traz
 
-O cêÂ³digo do modelo continua no espelho [`inematds/LongCat-Video`](https://github.com/inematds/LongCat-Video). Aqui fica sêÂ³ a nossa camada:
+O cêÂ³digo do modelo continua no espelho [`linnoff88-dev/LongCat-Video`](https://github.com/linnoff88-dev/LongCat-Video). Aqui fica sêÂ³ a nossa camada:
 
 | Arquivo | Para quêÂª |
 |---|---|
