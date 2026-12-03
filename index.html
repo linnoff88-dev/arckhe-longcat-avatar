@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arckhe-longcat-avatar — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-longcat-avatar/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>arckhe-longcat-avatar</h1><p>Avatar falante local do ARCKHÉ AI: foto + áudio → vídeo com boca sincronizada, rodando no nosso servidor (NVIDIA GB10, ARM) com o [LongCat-Video-Avatar 1.5](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-...</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-longcat-avatar/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-longcat-avatar/guia/">Guia</a></div>
+<div class="wrap">
+<p><a href="capa/capa.png">![arckhe-longcat-avatar — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-longcat-avatar/)</p>
+<h1>longcat-avatar</h1>
+<p>Avatar falante local do ARCKHÉ AI: <strong>foto + áudio → vídeo com boca sincronizada</strong>, rodando no nosso servidor (NVIDIA GB10, ARM) com o <a href="https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5">LongCat-Video-Avatar 1.5</a> (Meituan, MIT).</p>
+<p>Alternativa local ao estúdio HeyGen: sem crédito, sem API, sem fila.</p>
+<p>> <strong>Status:</strong> piloto em andamento (16/10/2026). Ainda não medido: tempo por segundo de vídeo, memória de pico e qualidade comparada ao HeyGen.</p>
+<h2>O que este repo traz</h2>
+<p>O código do modelo continua no espelho <a href="https://github.com/linnoff88-dev/LongCat-Video"><code>linnoff88-dev/LongCat-Video</code></a>. Aqui fica só a nossa camada:</p>
+<table>
+<tr><th>Arquivo</th><th>Para quê</th></tr>
+<tr><th>`scripts/baixar_pesos.py`</th><th>Baixa só o que o Avatar 1.5 int8 usa (~43 GB em vez de ~158 GB) para `/mnt/hd8t/longcat-weights`. Retoma se cair.</th></tr>
+<tr><th>`scripts/setup_venv.sh`</th><th>Cria `.venv` reaproveitando o PyTorch cu130 do sistema e põe `compat/` no caminho.</th></tr>
+<tr><th>`compat/flash_attn*`</th><th>Substituto do flash-attn 2/3 via `scaled_dot_product_attention`. O flash-attn 2.7.4 do upstream não tem pacote para ARM + Blackwell.</th></tr>
+<tr><th>`scripts/avatar.sh`</th><th>Roda a geração em 1 GPU, com teto de memória (`systemd-run`, padrão 90 GB) e log em `saidas/&lt;nome&gt;/`.</th></tr>
+</table>
+<h2>Uso</h2>
+<pre>
+python3 scripts/baixar_pesos.py        # uma vez (~43 GB)
+./scripts/setup_venv.sh                # uma vez
+./scripts/avatar.sh entradas/exemplo-upstream/entrada.json          # 1 segmento = 3,7 s, 480p
+./scripts/avatar.sh minha/entrada.json 5 480p meu-teste             # 5 segmentos ≈ 16 s
+</pre>
+<p>Formato da entrada (caminhos relativos ao json):</p>
+<pre>
+{
+  &quot;prompt&quot;: &quot;descrição da cena em inglês&quot;,
+  &quot;cond_image&quot;: &quot;foto.png&quot;,
+  &quot;cond_audio&quot;: {&quot;person1&quot;: &quot;fala.mp3&quot;}
+}
+</pre>
+<p>Variáveis: <code>LONGCAT_DIR</code> (espelho do código, padrão <code>~/projetos/LongCat-Video</code>), <code>LONGCAT_PESOS</code> (padrão <code>/mnt/hd8t/longcat-weights</code>), <code>LONGCAT_MEMORIA</code> (padrão <code>90G</code>).</p>
+<h2>Pesos usados</h2>
+<table>
+<tr><th>Origem</th><th>Partes</th><th>Tamanho</th></tr>
+<tr><th>LongCat-Video (base)</th><th>tokenizer, text_encoder (UMT5), vae, scheduler</th><th>~23 GB</th></tr>
+<tr><th>LongCat-Video-Avatar-1.5</th><th>base_model_int8, lora (distill), whisper-large-v3, vocal_separator</th><th>~22 GB</th></tr>
+</table>
+<p>O DiT base de 54 GB e o Avatar em bf16 (32 GB) não são baixados.</p>
+<h2>Próximos passos</h2>
+<p>1. Rodar o exemplo do upstream e medir tempo e memória.</p>
+<p>2. Rodar com foto e voz do Nei e comparar com o HeyGen.</p>
+<p>3. Se valer: entrada simples (foto + mp3 + texto PT), vídeos longos por segmentos, guia PT/EN/ES.</p>
+<p>Licença: MIT (a mesma do LongCat-Video).</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-longcat-avatar">arckhe-longcat-avatar</a></div>
+</body>
+</html>
