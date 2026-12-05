@@ -10,7 +10,7 @@ Alternativa local ao estúdio HeyGen: sem crédito, sem API, sem fila.
 
 ## O que este repo traz
 
-O código do modelo continua no espelho [`linnoff88-dev/LongCat-Video`](https://github.com/linnoff88-dev/LongCat-Video). Aqui fica só a nossa camada:
+O código do modelo continua no espelho [`linnoff88-dev/LongCat-Video`](https://github.com/linnoff88-dev/arckhe-longcat-video). Aqui fica só a nossa camada:
 
 | Arquivo | Para quê |
 |---|---|
