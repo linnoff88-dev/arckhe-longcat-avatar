@@ -1,4 +1,4 @@
-[![arckhe-longcat-avatar — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-longcat-avatar/)
+[![arckhe-longcat-avatar — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-longcat-avatar/guia/)
 
 # longcat-avatar
 
